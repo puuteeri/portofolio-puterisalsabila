@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Game Puteri</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background-color: #f4f7fc; color: #333; }
+        header { background-color: #791f67; color: white; padding: 15px 30px; }
+        header a { color: white; }
+        .hero { background: linear-gradient(135deg, #791f76, #4c2c50); color: white; text-align: center; padding: 50px 20px; }
+        .portfolio-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 30px auto; }
+        .game-card { background: white; border-radius: 12px; width: 300px; padding: 15px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        iframe { width: 100%; height: 200px; border: none; background: #000; border-radius: 8px; }
+        .pricing-section { background: white; max-width: 850px; margin: 40px auto; padding: 25px; border-radius: 15px; }
+        .pricing-grid { display: flex; justify-content: space-around; gap: 10px; margin-bottom: 25px; }
+        .price-box { background: #f8f9fa; border: 2px solid #e9ecef; border-radius: 10px; padding: 12px; width: 180px; text-align: center; }
+        .calculator-box { background: #f0f4f8; padding: 20px; border-radius: 10px; text-align: center; }
+        input, button { padding: 9px 14px; font-size: 14px; border-radius: 6px; }
+        button { background-color: #ae279c; color: white; border: none; cursor: pointer; }
+        @media (max-width: 700px) {
+            .pricing-grid { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="../../index.html#projects">Kembali ke Portofolio</a>
+    </header>
+    <section class="hero">
+        <h1>Studio Game Puteri</h1>
+        <p>Agensi Pembuatan Game PAUD & Web Edukasi Interaktif</p>
+    </section>
+
+    <h2 style="text-align:center;">Portofolio Game Kami</h2>
+    <div class="portfolio-container">
+        <div class="game-card">
+            <iframe src="GAME ABC.HTML (2).html" title="Pratinjau Game ABC" loading="lazy"></iframe>
+            <h3>Game ABC</h3>
+        </div>
+        <div class="game-card">
+            <iframe src="zombie.html.html" title="Pratinjau Game Zombie" loading="lazy"></iframe>
+            <h3>Game Zombie</h3>
+        </div>
+        <div class="game-card">
+            <iframe src="game matematika.html.html" title="Pratinjau Game Matematika" loading="lazy"></iframe>
+            <h3>Game Matematika</h3>
+        </div>
+    </div>
+
+    <section class="pricing-section">
+        <h2 style="text-align:center; margin-bottom:20px;">Katalog & Kalkulator Paket Game</h2>
+        <div class="pricing-grid">
+            <div class="price-box"><h4>Free Trial</h4><p><b>Rp0</b> (1 Game)</p></div>
+            <div class="price-box"><h4>Basic</h4><p><b>Rp100.000</b> (1 Game)</p></div>
+            <div class="price-box"><h4>Standard</h4><p><b>Rp250.000</b> (2 Game)</p></div>
+            <div class="price-box"><h4>Premium</h4><p><b>Rp500.000</b> (3 Game)</p></div>
+        </div>
+
+        <div class="calculator-box">
+            <h3>Hitung Estimasi Harga Paket</h3>
+            <input type="text" id="paket" placeholder="Ketik: Free Trial / Basic / Standard / Premium">
+            <button onclick="hitung()">Hitung Harga</button>
+            <p id="hasil" style="margin-top:15px; font-weight:bold;"></p>
+        </div>
+    </section>
+
+    <script>
+        function hitung() {
+            let paket = document.getElementById("paket").value.trim();
+            let harga = 0; let kuota = "";
+
+            if (paket.toLowerCase() === "free trial") {
+                harga = 0; kuota = "1 Game Coba Gratis";
+            } else if (paket.toLowerCase() === "basic") {
+                harga = 100000; kuota = "1 Game Pilihan";
+            } else if (paket.toLowerCase() === "standard") {
+                harga = 250000; kuota = "2 Game Pilihan";
+            } else if (paket.toLowerCase() === "premium") {
+                harga = 500000; kuota = "3 Game Lengkap";
+            } else {
+                document.getElementById("hasil").innerHTML = "<span style='color:red;'>Paket tidak ditemukan!</span>";
+                return;
+            }
+
+            document.getElementById("hasil").innerHTML = 
+                "Paket: " + paket + " | Total: Rp " + harga.toLocaleString('id-ID') + " | Fasilitas: " + kuota;
+        }
+    </script>
+</body>
+</html>
